@@ -1,56 +1,20 @@
-# Junaid Zia — Swiss-inspired academic research portfolio
+# Junaid Zia — Editorial project portfolio
 
-A self-contained, no-build, GitHub Pages website with an in-browser editor.
-Inspired by Swiss International Typographic Style and a restrained red / white / graphite airline-inspired palette; **not affiliated with any airline**.
+Static GitHub Pages package, with nine individual project pages, six honours, responsive navigation, category filtering, and direct email/WhatsApp links. No external dependencies or contact form.
 
-## What's in the folder
-- `index.html` — homepage, research/projects, clickable awards, background
-- `project.html` — shareable detail pages for each project (`project.html?project=mos2-transistors`)
-- `editor.html` — optional content/design editor; needs no account or server
-- `site-data.js` — editable single-source-of-truth for content, projects, awards, photos, fonts and colours
-- `styles.css` — styles; override typography, layout, colours if desired
-- `main.js` — rendering, project filters, awards, menu and detail pages
-- `editor.js`, `editor.css` — visual editing interface
-- `assets/` — SVG diagrams, portrait placeholder and favicon
+## Publish
+Extract this ZIP, upload its contents to the root of the existing GitHub Pages repository, and commit. Preserve the Pages configuration and any CNAME file. Replace matching files; remove obsolete result-plot assets from earlier versions if desired (old commits may still contain them). Open index.html locally to browse the multipage site. The separate standalone HTML preview is for review only; use this ZIP for hosting.
 
-## Publish on GitHub Pages (no build step)
-1. Unzip this package. Open your GitHub repository.
-2. Upload **the files inside this folder** to the *repository root* (not inside another nested folder), commit the changes.
-3. Under `Settings → Pages`, choose `Deploy from a branch`, `main`, and `/(root)`; Save.
-4. Open `https://YOUR-USERNAME.github.io/YOUR-REPO/` once Pages finishes building.
-5. If you are replacing the old site, upload/overwrite the old files including `index.html` in the **same repository**. Don't create a new repository.
+## Edit
+Open editor.html to update profile, palette, and basic project fields; export site-data.js and commit it. The Advanced JSON area contains each project’s sections, role, hero and imagery, and the awards. Basic fields update the first, second and final chapters; use the JSON editor to change all section titles, captions, and remaining paragraphs. The editor does not publish automatically. For a new image, add a WebP under assets/ and refer to its filename without the extension. The CV is now included at `assets/JunaidZia_ResearchCV.pdf`. The homepage includes a scrollable three-page preview and Open PDF / Download CV controls. To replace the CV later, update the PDF and regenerate the three `cv-page-*.webp` previews, adjusting the page count as needed.
 
-## Updating content WITHOUT editing code
-1. Visit `https://YOUR-USERNAME.github.io/YOUR-REPO/editor.html` or open `editor.html` locally.
-2. Use the tabs to change profile text, add/reorder projects, add awards, and customize colours/fonts.
-3. For a photo: in the editor, choose an image from your computer. It is compressed and embedded into the generated file, so you don't need to manage a separate images folder. This is best for a few optimized photos (ideally below 1 MB each after resizing). You can also type `assets/my-photo.jpg` if you prefer to upload a separate image to GitHub.
-4. Click `Preview changes` to open a temporary local-browser preview. Preview is NOT published and is visible only to your browser.
-5. Click `Download site-data.js`. It contains all your changes.
-6. On GitHub, open your repository, choose `Add file → Upload files`, drag in the new `site-data.js`, and commit it. This makes your updates public after Pages rebuilds.
+## Editorial and publication checks
+The project text is contribution-focused and based on supplied materials and owner clarifications. The three Taiwan UAV/Edge AI projects are labelled Taiwan Integrated Command and Control Center; Lambda Sweep is labelled National Chung Cheng University. Awards use the supplied issuer names and years; verify those against certificates. The earlier autonomous-flight-control report credits Ayush Kumar, so the project page identifies that source and avoids claiming authorship of its specific modules. The SkyEagle page uses technical leadership rather than formal team-captain status. Confirm permission for collaborative illustrations, report-derived figures and identifiable group photos before public release. The MoS₂ page uses the provided schematic and methodology figures, without separate COMSOL results plots; the presentation photograph is retained. The Edge AI page identifies the report’s CPU execution and projected FP32 reference; it makes no claim of measured flight-endurance gains. Public contact details are the owner-supplied email and WhatsApp. No private academic records or full project reports are included.
 
-IMPORTANT: because GitHub Pages is static, the editor cannot silently publish your changes to GitHub. You must upload the exported file. The editor does **not** send your images or data to a third-party service.
+Testing: browser-rendered standalone preview checked on desktop and mobile for all nine case studies, images, filters, navigation, contact destinations and layout overflow. Direct file navigation in the test environment was restricted; GitHub deployment was not performed.
 
-## Direct editing with GitHub's web interface
-- Open `site-data.js` on GitHub and click the pencil (Edit).
-- Edit a title, paragraphs, image path, award, project, or font setting; commit.
-- Keep quotation marks and commas valid JavaScript.
+## Final update
+All nine project index rows now have thumbnails. The original PDF is included unmodified. Confirm that the PDF’s reference contact details and metadata are intended for public release.
 
-## Image tips
-- The bundled SVGs are **illustrations**, not authentic lab photos or experimental screenshots.
-- Replace the portrait placeholder with your own consented portrait.
-- Replace project cover diagrams with your actual COMSOL plots, wafer-classification screenshots, and wearable hardware images when possible.
-- Only publish photos, names, logos and university/industry material you are authorised to show.
-- Do not upload your private academic transcript, passport, signed recommendation letters, confidential internship notes, or any sensitive data.
-
-## Where to change colours and fonts
-You can edit them visually in `editor.html`, or modify `settings` at the top of `site-data.js`:
-- `accent` — e.g. `#C8102E`
-- `background` — e.g. `#F8F8F6`
-- `headingFont` — `Manrope`, `Inter`, `DM Sans`, `IBM Plex Sans`, or `Outfit`
-- `bodyFont` — same options
-
-## Academic honesty
-- The data are based on user-provided academic details and letters. Check each before making the site public.
-- University and competition awards are described carefully. Never imply an in-preparation paper is published.
-- Some experience/competition dates are currently broad estimates; verify them before public release.
-- All numerical results in the MoS₂ project are explicitly **simulated** results.
+## Motion update
+The optional `motion.css` and `motion.js` add one-time scroll reveals, photographic parallax, active navigation, reading progress, filter transitions, a CV page indicator, and a back-to-top control. The original layout, palette, data, and assets are unchanged. Motion respects the system reduced-motion setting; scrolling remains native. Both files must be published alongside the existing files.

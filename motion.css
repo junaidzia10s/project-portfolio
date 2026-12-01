@@ -1,0 +1,52 @@
+/* Motion layer — original palette, typography, images and layout remain intact. */
+#header .reading-progress{position:absolute;bottom:-1px;left:0;width:100%;height:2px;z-index:2;pointer-events:none;transform:scaleX(var(--reading,0));transform-origin:left;background:var(--red)}
+.navlinks a{position:relative;transition:color .22s ease}
+.navlinks a:not(.nav-contact)::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.navlinks a[aria-current="location"]{color:var(--red)}
+.navlinks a[aria-current="location"]::after,.navlinks a:not(.nav-contact):hover::after{transform:scaleX(1)}
+.header.motion-scrolled{box-shadow:0 5px 18px #20201e0a}
+.header{transition:box-shadow .3s ease}
+.motion-top{position:fixed;right:24px;bottom:24px;width:42px;height:42px;background:var(--paper);color:var(--ink);border:1px solid var(--ink);display:grid;place-items:center;font-size:21px;line-height:1;z-index:40;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .3s,visibility .3s,background .2s,color .2s}
+.motion-top.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
+.motion-top:hover{background:var(--red);color:white;border-color:var(--red)}
+.cv-toolbar{position:relative}
+.cv-toolbar::after{content:"";position:absolute;bottom:-1px;left:0;height:2px;width:100%;background:var(--red);transform:scaleX(var(--cv-reading,0));transform-origin:left;pointer-events:none}
+.motion-on [data-motion].motion-pending{opacity:0;transform:translateY(18px)}
+.motion-on [data-motion].motion-enter{animation:motion-enter .74s cubic-bezier(.19,1,.22,1) both;animation-delay:var(--motion-delay,0ms)}
+.motion-on [data-motion="art"].motion-pending{transform:translateY(14px)}
+.motion-on [data-motion="art"].motion-enter{animation-name:motion-art;animation-duration:.9s}
+.motion-on [data-motion="row"].motion-pending{transform:translateY(9px)}
+.motion-on [data-motion="row"].motion-enter{animation-name:motion-row;animation-duration:.48s}
+@keyframes motion-enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes motion-art{from{opacity:0;transform:translateY(14px);clip-path:inset(0 0 7% 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes motion-row{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+/* Keep focused and in-page targets available immediately. */
+.motion-on [data-motion]:focus-within,.motion-on [data-motion].motion-pending:focus-within{opacity:1;transform:none;animation:none;clip-path:none}
+.section-head h2,.contact h2,.experience h2,.chapter h2{position:relative}
+.motion-on .section-head h2::after{content:"";display:block;position:absolute;bottom:-7px;left:0;width:36px;height:2px;background:var(--red);transform-origin:left;transform:scaleX(0);transition:transform .65s cubic-bezier(.22,1,.36,1)}
+.motion-on .section-head.motion-enter h2::after,.motion-on .section-head.motion-done h2::after{transform:scaleX(1)}
+/* Scroll-linked depth, limited to existing photographs — no moving text or diagrams. */
+@media(min-width:721px) and (prefers-reduced-motion:no-preference){
+  .motion-on .experience-images .photo{translate:0 var(--photo-shift,0px)}
+  .motion-on .travel-photo{translate:0 var(--travel-shift,0px)}
+}
+@media(hover:hover) and (pointer:fine){
+  .feature:hover .feature-art img{transform:none} /* avoid auto-zoom */
+  .feature-art::after{content:"";position:absolute;inset:0;border:1px solid var(--red);pointer-events:none;opacity:0;transition:opacity .28s ease}
+  .feature:hover .feature-art::after,.feature:focus-visible .feature-art::after{opacity:.75}
+  .feature-end{position:relative}
+  .feature-end::before{content:"";position:absolute;top:-1px;left:0;right:0;height:1px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+  .feature:hover .feature-end::before,.feature:focus-visible .feature-end::before{transform:scaleX(1)}
+  .work{position:relative;transition:background .24s ease}
+  .work::before{content:"";position:absolute;left:-9px;top:18%;bottom:18%;width:2px;background:var(--red);transform:scaleY(0);transition:transform .25s ease}
+  .work:hover,.work:focus-visible{background:color-mix(in srgb,var(--red) 3%,transparent)}
+  .work:hover::before,.work:focus-visible::before{transform:scaleY(1)}
+  .btn span{transition:transform .25s cubic-bezier(.22,1,.36,1)}
+  .btn:hover span{transform:translate(3px,-2px)}
+  .filter{transition:border-color .2s,background .2s,color .2s}
+  .filter:hover{border-color:var(--red)}
+  .next-project:hover .arrow{transform:translate(3px,-3px)}
+}
+@media(max-width:720px){.motion-top{right:12px;bottom:12px;width:36px;height:36px;font-size:18px}.navlinks a:not(.nav-contact)::after{left:12px;right:auto;width:25px;bottom:5px}.motion-on [data-motion].motion-pending{transform:translateY(10px)}}
+@media print{#header .reading-progress,.motion-top{display:none!important}.motion-on [data-motion]{opacity:1!important;transform:none!important;clip-path:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){.motion-on [data-motion]{opacity:1!important;transform:none!important;clip-path:none!important;animation:none!important}.motion-top{transform:none}.motion-on .section-head h2::after{transform:none}.feature:hover .feature-art img{transform:none}}

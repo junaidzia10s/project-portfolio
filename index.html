@@ -1,54 +1,130 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Junaid Zia — electrical engineering graduate and researcher working in semiconductor devices, applied AI and embedded systems.">
-  <meta name="theme-color" content="#F8F8F6"><meta property="og:type" content="website">
-  <meta property="og:title" content="Junaid Zia — Research & Engineering"><meta property="og:description" content="Semiconductor research, machine learning and electronic systems."><meta property="og:image" content="assets/mos2.svg">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Junaid Zia — project portfolio spanning semiconductor devices, embedded systems, AI tools and engineering prototypes.">
+  <title>Junaid Zia — Project Portfolio</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css"><script src="site-data.js" defer></script><script src="main.js" defer></script>
-  <title>Junaid Zia — Research & Engineering</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="motion.css">
+  <script defer src="site-data.js"></script>
+  <script defer src="main.js"></script>
+  <script defer src="motion.js"></script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
-<header class="site-header" id="top">
-  <div class="container header-inner">
-    <a class="wordmark" href="#top" aria-label="Junaid Zia home"><span class="wordmark-icon">J<span>·</span>Z</span><span class="wordmark-name">JUNAID ZIA <small>/ RESEARCH PORTFOLIO</small></span></a>
-    <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
-    <nav id="nav-menu" aria-label="Primary"><a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#recognition">Recognition</a><a href="#background">Background</a></nav>
-    <a class="header-contact" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
-  </div>
-</header>
-<main id="main">
-  <section class="hero section" id="about">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="red-signal"></span><span id="hero-eyebrow">ELECTRICAL ENGINEER · RESEARCH-LED BUILDER</span><span class="eyebrow-line"></span><span>01 / 05</span></div>
-        <h1 id="hero-headline">Engineering<br><em>across scales.</em></h1>
-        <p class="hero-lede" id="hero-intro">I work at the intersection of semiconductor device physics, applied machine learning and practical electronic systems.</p>
-        <p class="hero-description" id="hero-about"></p>
-        <div class="hero-links"><a href="#research" class="btn btn-primary">Explore research <span aria-hidden="true">↗</span></a><a href="#projects" class="text-link">Selected projects <span aria-hidden="true">↗</span></a></div>
-        <div class="identity-meta"><span class="meta-red">●</span><span id="hero-affiliation">Universiti Malaya</span><span class="meta-sep">/</span><span id="hero-location">Kuala Lumpur, Malaysia</span></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="header"></div>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="overline"><span class="dot"></span> Electrical engineering / Selected work</div>
+          <h1 id="name"></h1>
+          <h2 id="headline"></h2>
+          <p id="intro"></p>
+          <div class="actions">
+            <a class="btn primary" href="#research">View selected projects <span>↗</span></a>
+            <a class="btn" href="#contact">Get in touch <span>→</span></a>
+            <a class="btn" id="cv-link" hidden>Curriculum vitae ↓</a>
+          </div>
+          <div class="availability"><span class="dot"></span><span id="availability"></span></div>
+        </div>
+        <figure class="portrait">
+          <img id="portrait" alt="Portrait of Junaid Zia" fetchpriority="high">
+          <figcaption class="portrait-meta"><span id="location"></span><span>ENGINEER / 01</span></figcaption>
+        </figure>
       </div>
-      <div class="hero-aside">
-        <div class="portrait-frame"><img id="profile-photo" src="assets/portrait.svg" alt="Portrait illustration placeholder for Junaid Zia"><div class="portrait-corner">JZ<span class="portrait-cross">＋</span></div></div>
-        <div class="aside-caption"><span class="micro-red">PROFILE / 2026</span><span id="profile-status">Exploring graduate research opportunities · 2027</span></div>
-      </div>
+    </section>
+
+    <div class="wrap facts">
+      <div class="fact"><strong>09</strong><span>Selected engineering<br>projects</span></div>
+      <div class="fact"><strong>1st</strong><span>Texas Instruments<br>Innovation Challenge</span></div>
+      <div class="fact"><strong>2025</strong><span>Taiwan research<br>internship</span></div>
     </div>
-    <div class="container hero-rule"><div class="hero-rule-label">SELECTED HIGHLIGHTS <span>↓</span></div><div class="highlight-row" id="highlights"></div></div>
-  </section>
-  <section class="section feature-section" id="research">
-    <div class="container"><div class="section-header"><div><div class="section-eyebrow">02 / FEATURED RESEARCH</div><h2>Research, <i>in depth.</i></h2></div><p>One problem, one method, and results that can be examined.</p></div><div id="featured-research"></div></div>
-  </section>
-  <section class="section project-section" id="projects"><div class="container"><div class="section-header"><div><div class="section-eyebrow">03 / SELECTED WORK</div><h2>Selected <i>projects.</i></h2></div><p>Browse the work by field. Every project opens its own shareable research note.</p></div><div class="filterbar" id="project-filters" aria-label="Filter projects"></div><div class="project-list" id="project-list"></div></div></section>
-  <section class="section recognition-section" id="recognition"><div class="container"><div class="section-header"><div><div class="section-eyebrow">04 / RECOGNITION</div><h2>Honours &amp; <i>distinctions.</i></h2></div><p>A selection of research recognition, engineering competitions and technical training.</p></div><div class="award-list" id="award-list"></div></div></section>
-  <section class="section background-section" id="background"><div class="container"><div class="section-header"><div><div class="section-eyebrow">05 / BACKGROUND</div><h2>Experience &amp; <i>education.</i></h2></div><p>Academic training and the teams and institutions behind the work.</p></div><div class="timeline" id="timeline"></div></div></section>
-  <section class="contact-section" id="contact"><div class="container contact-grid"><div><div class="section-eyebrow">LET'S CONNECT /</div><h2>Interested in<br><i>working together?</i></h2><p id="contact-description">I'm interested in research conversations and opportunities to build useful engineering systems.</p></div><div class="contact-action" id="contact-action"><a class="btn btn-light" href="#research">Explore my research <span aria-hidden="true">↗</span></a></div></div></section>
-</main>
-<footer><div class="container footer-inner"><a href="#top" class="footer-brand">JUNAID ZIA<span>.</span></a><p>Research portfolio · Independent personal website</p><div class="footer-links" id="footer-links"></div><a class="back-top" href="#top">Back to top ↑</a></div></footer>
-<script>/* Content and layout are configured in site-data.js and styles.css. */</script>
+
+    <section id="research" class="section wrap">
+      <div class="section-head">
+        <div><span class="eyebrow">01 / Featured projects</span><h2>Selected work.</h2></div>
+        <p>Device physics, embedded intelligence and engineering systems — from the first design decision to implementation.</p>
+      </div>
+      <div id="featured" class="featured"></div>
+    </section>
+
+    <section class="experience section" id="experience">
+      <div class="backdrop" aria-hidden="true"></div>
+      <div class="wrap expgrid">
+        <div>
+          <span class="eyebrow">02 / Background</span>
+          <h2>Engineering across borders.</h2>
+          <p>My work spans semiconductor engineering in Malaysia and embedded intelligence in Taiwan. I approach projects through device physics, implementation and the connection between hardware and software.</p>
+          <div class="timeline">
+            <div><time>Jul–Oct 2025</time><div><strong>National Chung Cheng University</strong><small>TEEP AsiaPlus · Research internship & Lambda Sweep</small></div></div><div><time>2025</time><div><strong>Taiwan Integrated Command and Control Center</strong><small>Embedded AI, power management and autonomous UAV systems</small></div></div>
+            <div><time>2025</time><div><strong>Advanced Semiconductor Academy of Malaysia</strong><small>Digital IC implementation and verification training</small></div></div>
+            <div><time>2022–2026</time><div><strong>Universiti Malaya</strong><small>Bachelor of Electrical Engineering · Pass with Honours</small></div></div>
+          </div>
+          <div class="actions" style="margin-top:25px"><a href="#projects" class="btn">Browse all projects <span>↓</span></a></div>
+        </div>
+        <div class="experience-images"><figure class="photo"><img src="assets/taiwan-harbour.webp" alt="Photograph from Taiwan" loading="lazy"></figure><figure class="travel-photo"><img src="assets/taipei-portrait.webp" alt="Portrait in Taipei" loading="lazy"><figcaption>TAIWAN / 2025</figcaption></figure></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="projects">
+      <div class="section-head">
+        <div><span class="eyebrow">03 / Project index</span><h2>All projects.</h2></div>
+        <p>Nine projects. Explore the technical approach, architecture and implementation behind each one.</p>
+      </div>
+      <div id="filters" class="filters" role="group" aria-label="Filter projects"></div>
+      <div id="project-count" class="eyebrow" aria-live="polite" style="margin-bottom:12px"></div>
+      <div id="work-list" class="work-list"></div>
+    </section>
+
+    <section id="awards" class="section wrap" style="padding-top:20px">
+      <div class="section-head"><div><span class="eyebrow">04 / Recognition</span><h2>Honours & recognition.</h2></div></div>
+      <div class="awards" id="awards-list"></div>
+    </section>
+
+    <section class="section wrap" style="padding-top:0">
+      <div class="section-head"><div><span class="eyebrow">05 / What I like building</span><h2>Research directions.</h2></div></div>
+      <div class="interest-grid">
+        <div><h3>Semiconductor and device-focused projects</h3><p>Device modelling, 2D materials, layout-driven semiconductor workflows and projects that connect theory with practical engineering decisions.</p></div>
+        <div><h3>Embedded, AI and system integration</h3><p>Edge inference, runtime control, sensing, software tools and project work that blends hardware awareness with clear implementation thinking.</p></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="cv" aria-labelledby="cv-heading">
+      <div class="section-head cv-heading">
+        <div><span class="eyebrow">06 / Curriculum vitae</span><h2 id="cv-heading">Curriculum vitae.</h2></div>
+        <div class="cv-actions"><a class="btn primary" id="cv-download" href="assets/JunaidZia_ResearchCV.pdf" download="JunaidZia_ResearchCV.pdf">Download CV <span aria-hidden="true">↓</span></a><a class="btn" id="cv-open" href="assets/JunaidZia_ResearchCV.pdf" target="_blank" rel="noopener">Open PDF <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="cv-frame">
+        <div class="cv-toolbar"><strong>Junaid Zia / Curriculum vitae</strong><span>PDF · 3 pages · Scroll to read ↓</span></div>
+        <div class="cv-scroll" tabindex="0" role="region" aria-label="Scrollable curriculum vitae preview, three pages. Use Open PDF for the text-accessible original.">
+          <img src="assets/cv-page-1.webp" alt="CV page 1: education and professional experience" loading="lazy" width="1192" height="1685">
+          <img src="assets/cv-page-2.webp" alt="CV page 2: projects and honours" loading="lazy" width="1192" height="1685">
+          <img src="assets/cv-page-3.webp" alt="CV page 3: leadership, skills and references" loading="lazy" width="1192" height="1685">
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <span class="eyebrow" style="color:#ff8193">07 / Contact</span>
+          <h2>Get in touch.</h2>
+          <p>If you would like to discuss graduate opportunities, research groups, internships or engineering collaborations, feel free to reach out directly.</p>
+          <div class="contact-lines">
+            <div><strong>Email</strong><span id="contact-email"></span></div>
+            <div><strong>WhatsApp</strong><span id="contact-whatsapp"></span></div>
+          </div>
+        </div>
+        <div class="contact-actions">
+          <a id="email" class="btn">Email me <span>↗</span></a>
+          <a id="whatsapp" class="btn">WhatsApp <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="footer"></div>
 </body>
 </html>
